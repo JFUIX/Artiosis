@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import Script from 'next/script';
 
 const siteUrl = 'https://artiosis.com';
 const title = 'Artiosis | Web Design & AI Automation Agency';
@@ -20,6 +21,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-TBN32QPK" strategy="afterInteractive" />
+        <Script id="google-tag" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}</Script>
         {children}
       </body>
     </html>
