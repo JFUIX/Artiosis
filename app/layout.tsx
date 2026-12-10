@@ -21,6 +21,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBN32QPK" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>',
+          }}
+        />
         <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-TBN32QPK" strategy="afterInteractive" />
         <Script id="google-tag" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}</Script>
         {children}
