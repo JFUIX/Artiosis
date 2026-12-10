@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 const SITE = 'https://artiosis.com';
-const GTM_ID = 'GTM-TBN32QPK';
+const GTM_ID = 'GTM-T82RCRMC';
 const OG_IMAGE = `${SITE}/artiosis-social.png`;
 const OG_IMAGE_ALT = 'Artiosis web design and AI automation agency';
 
