@@ -714,4 +714,37 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();els
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>entries.forEach(entry=>{const first=!visible&&entry.isIntersecting;visible=entry.isIntersecting;section.classList.toggle('expertise-in-view',visible);if(visible){if(first)reveal();start()}else pause()}),{threshold:.25}).observe(section)}else{visible=true;section.classList.add('expertise-in-view');reveal();start()}
 reduced.addEventListener('change',()=>{pause();clearTimeout(revealTimer);slides.forEach(slide=>slide.classList.remove('is-revealing'));if(reduced.matches)section.classList.remove('expertise-auto');else start()});
 })();
-</script><nav aria-label="Explore services" style="padding:20px;text-align:center;font-size:13px;background:#061817;color:#afc5c0"><a style="color:inherit;margin:8px" href="/small-business-website-design.html">Small business website design</a><a style="color:inherit;margin:8px" href="/website-developer-for-business.html">Web development</a><a style="color:inherit;margin:8px" href="/ai-automation-for-small-business.html">AI automation for businesses</a></nav><script id="portfolio-category-carousel-controls">(()=>{const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-carousel]').forEach(card=>{const projects=JSON.parse(card.querySelector('.category-projects').textContent),track=card.querySelector('.category-track'),name=card.querySelector('.category-project-name'),description=card.querySelector('.category-project-description'),count=card.querySelector('.category-count'),frame=card.querySelector('.category-slide-link');let index=0,timer=null,startX=0,startY=0,swiped=false;function show(next){index=(next+projects.length)%projects.length;track.style.transform='translateX(-'+index*100+'%)';name.textContent=projects[index].name;name.href=projects[index].href;description.textContent=projects[index].description;count.textContent=(index+1)+' / '+projects.length;track.querySelectorAll('.category-slide').forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==index)))}function stop(){clearInterval(timer);timer=null}function start(){if(reduced||!window.matchMedia('(hover: hover)').matches)return;stop();show(index+1);timer=setInterval(()=>show(index+1),2100)}card.addEventListener('mouseenter',start);card.addEventListener('mouseleave',stop);card.addEventListener('focusin',stop);card.querySelector('[data-prev]').addEventListener('click',()=>{stop();show(index-1)});card.querySelector('[data-next]').addEventListener('click',()=>{stop();show(index+1)});frame.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse')return;startX=event.clientX;startY=event.clientY;swiped=false});frame.addEventListener('pointerup',event=>{if(event.pointerType==='mouse')return;const dx=event.clientX-startX,dy=event.clientY-startY;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){stop();show(index+(dx<0?1:-1));swiped=true}});frame.addEventListener('click',event=>{if(swiped){event.preventDefault();swiped=false}});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});show(0)})})();</script></body></html>
+</script><nav aria-label="Explore services" style="padding:20px;text-align:center;font-size:13px;background:#061817;color:#afc5c0"><a style="color:inherit;margin:8px" href="/small-business-website-design.html">Small business website design</a><a style="color:inherit;margin:8px" href="/website-developer-for-business.html">Web development</a><a style="color:inherit;margin:8px" href="/ai-automation-for-small-business.html">AI automation for businesses</a></nav><script id="portfolio-category-carousel-controls">(()=>{const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-carousel]').forEach(card=>{const projects=JSON.parse(card.querySelector('.category-projects').textContent),track=card.querySelector('.category-track'),name=card.querySelector('.category-project-name'),description=card.querySelector('.category-project-description'),count=card.querySelector('.category-count'),frame=card.querySelector('.category-slide-link');let index=0,timer=null,startX=0,startY=0,swiped=false;function show(next){index=(next+projects.length)%projects.length;track.style.transform='translateX(-'+index*100+'%)';name.textContent=projects[index].name;name.href=projects[index].href;description.textContent=projects[index].description;count.textContent=(index+1)+' / '+projects.length;track.querySelectorAll('.category-slide').forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==index)))}function stop(){clearInterval(timer);timer=null}function start(){if(reduced||!window.matchMedia('(hover: hover)').matches)return;stop();show(index+1);timer=setInterval(()=>show(index+1),2100)}card.addEventListener('mouseenter',start);card.addEventListener('mouseleave',stop);card.addEventListener('focusin',stop);card.querySelector('[data-prev]').addEventListener('click',()=>{stop();show(index-1)});card.querySelector('[data-next]').addEventListener('click',()=>{stop();show(index+1)});frame.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse')return;startX=event.clientX;startY=event.clientY;swiped=false});frame.addEventListener('pointerup',event=>{if(event.pointerType==='mouse')return;const dx=event.clientX-startX,dy=event.clientY-startY;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){stop();show(index+(dx<0?1:-1));swiped=true}});frame.addEventListener('click',event=>{if(swiped){event.preventDefault();swiped=false}});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});show(0)})})();</script><script id="analytics-events">
+(function () {
+  if (window.__artiosisEvents) return;
+  window.__artiosisEvents = true;
+  var dl = window.dataLayer = window.dataLayer || [];
+  function send(name, params) {
+    var payload = { event: name };
+    if (params) for (var key in params) payload[key] = params[key];
+    dl.push(payload);
+  }
+  function textOf(node) { return (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('mailto:') === 0) {
+      send('contact_click', { method: 'email', link_url: href, link_text: textOf(link) });
+    } else if (/wa\.me|whatsapp\.com/i.test(href)) {
+      send('whatsapp_click', { link_url: href, link_text: textOf(link) });
+    } else if (/instagram\.com/i.test(href)) {
+      send('contact_click', { method: 'instagram', link_url: href, link_text: textOf(link) });
+    } else if (/linkedin\.com/i.test(href)) {
+      send('contact_click', { method: 'linkedin', link_url: href, link_text: textOf(link) });
+    }
+  }, true);
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || form.id !== 'inquiry') return;
+    send('generate_lead', { form_id: 'inquiry', service: document.getElementById('service') ? document.getElementById('service').value : '' });
+  }, true);
+})();
+</script>
+</body></html>

@@ -14,4 +14,37 @@
 <meta name="twitter:description" content="Web development services for US and UK businesses. Custom pages, responsive interfaces, website improvements and practical integrations."/>
 <meta name="twitter:image" content="https://artiosis.com/artiosis-social.png"/>
 <meta name="twitter:image:alt" content="Artiosis web design and AI automation agency"/>
-</head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBN32QPK" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript><header><a class="logo" href="/">ARTIOSIS</a><nav aria-label="Main navigation"><a href="/web-experiences.html">Websites</a><a href="/ai-automation.html">AI &amp; Automation</a><a href="/work.html">Work</a><a href="/#contact">Contact</a></nav></header><main><p class="eyebrow">Digital services · US &amp; UK</p><h1>Web Development Services for Businesses</h1><p class="lead">Web development shaped around your business goals, not unnecessary complexity.</p><p>Web development services for US and UK businesses. Custom pages, responsive interfaces, website improvements and practical integrations.</p><a class="cta" href="/#contact">Discuss your project ↗</a><section class="section"><h2>How we can help</h2><div class="grid"><div class="card">Custom website development</div><div class="card">Website updates and improvements</div><div class="card">Responsive frontend interfaces</div><div class="card">Forms and third-party integrations</div></div></section><section class="section"><h2>Frequently asked questions</h2><details><summary>Do I need a designer or developer?</summary><p>A designer plans the experience and appearance; a developer builds the working website. Many projects need both.</p></details><details><summary>Can you improve an existing website?</summary><p>Yes. We can review the current site and recommend scoped improvements.</p></details><details><summary>How long does development take?</summary><p>Timelines depend on page count, integrations, content readiness and review cycles.</p></details></section><section class="section"><h2>Explore related services</h2><p><a href="/small-business-website-design.html">Website design</a> · <a href="/website-developer-for-business.html">Web development</a> · <a href="/ai-automation-for-small-business.html">AI automation</a></p></section><section class="section"><h2>Tell us what you need.</h2><p>Share your business, goals and project scope to start a conversation.</p><a class="cta" href="/#contact">Start a project ↗</a></section></main><footer><a href="/">Artiosis</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-and-conditions.html">Terms</a></footer></body></html>
+</head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBN32QPK" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript><header><a class="logo" href="/">ARTIOSIS</a><nav aria-label="Main navigation"><a href="/web-experiences.html">Websites</a><a href="/ai-automation.html">AI &amp; Automation</a><a href="/work.html">Work</a><a href="/#contact">Contact</a></nav></header><main><p class="eyebrow">Digital services · US &amp; UK</p><h1>Web Development Services for Businesses</h1><p class="lead">Web development shaped around your business goals, not unnecessary complexity.</p><p>Web development services for US and UK businesses. Custom pages, responsive interfaces, website improvements and practical integrations.</p><a class="cta" href="/#contact">Discuss your project ↗</a><section class="section"><h2>How we can help</h2><div class="grid"><div class="card">Custom website development</div><div class="card">Website updates and improvements</div><div class="card">Responsive frontend interfaces</div><div class="card">Forms and third-party integrations</div></div></section><section class="section"><h2>Frequently asked questions</h2><details><summary>Do I need a designer or developer?</summary><p>A designer plans the experience and appearance; a developer builds the working website. Many projects need both.</p></details><details><summary>Can you improve an existing website?</summary><p>Yes. We can review the current site and recommend scoped improvements.</p></details><details><summary>How long does development take?</summary><p>Timelines depend on page count, integrations, content readiness and review cycles.</p></details></section><section class="section"><h2>Explore related services</h2><p><a href="/small-business-website-design.html">Website design</a> · <a href="/website-developer-for-business.html">Web development</a> · <a href="/ai-automation-for-small-business.html">AI automation</a></p></section><section class="section"><h2>Tell us what you need.</h2><p>Share your business, goals and project scope to start a conversation.</p><a class="cta" href="/#contact">Start a project ↗</a></section></main><footer><a href="/">Artiosis</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-and-conditions.html">Terms</a></footer><script id="analytics-events">
+(function () {
+  if (window.__artiosisEvents) return;
+  window.__artiosisEvents = true;
+  var dl = window.dataLayer = window.dataLayer || [];
+  function send(name, params) {
+    var payload = { event: name };
+    if (params) for (var key in params) payload[key] = params[key];
+    dl.push(payload);
+  }
+  function textOf(node) { return (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('mailto:') === 0) {
+      send('contact_click', { method: 'email', link_url: href, link_text: textOf(link) });
+    } else if (/wa\.me|whatsapp\.com/i.test(href)) {
+      send('whatsapp_click', { link_url: href, link_text: textOf(link) });
+    } else if (/instagram\.com/i.test(href)) {
+      send('contact_click', { method: 'instagram', link_url: href, link_text: textOf(link) });
+    } else if (/linkedin\.com/i.test(href)) {
+      send('contact_click', { method: 'linkedin', link_url: href, link_text: textOf(link) });
+    }
+  }, true);
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || form.id !== 'inquiry') return;
+    send('generate_lead', { form_id: 'inquiry', service: document.getElementById('service') ? document.getElementById('service').value : '' });
+  }, true);
+})();
+</script>
+</body></html>
