@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "portfolio": "node scripts/build-portfolio.mjs",
+    "portfolio": "node scripts/build-portfolio.mjs && node scripts/enrich-seo.mjs",
     "prebuild": "npm run portfolio"
   },
   "dependencies": {

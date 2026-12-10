@@ -31,7 +31,7 @@ Clickable Email, Instagram, and LinkedIn cards sit alongside a guided project in
 - Clickable social and email cards, plus a floating WhatsApp contact panel.
 - A project inquiry form that prepares an email in the visitor’s email application.
 - Published [Privacy Policy](https://artiosis.com/privacy-policy.html) and [Terms & Conditions](https://artiosis.com/terms-and-conditions.html).
-- Search and social-sharing metadata, favicon assets, a sitemap, and robots directives.
+- Search and social-sharing metadata, favicon assets, a sitemap, robots directives, Google Analytics (GA4 via Google Tag Manager), and Google Search Console verification.
 
 ## Stack & source files
 
@@ -50,9 +50,35 @@ The production homepage is a standalone HTML document served through the Next.js
 | `screenshots/` | Final hero/services and contact captures used in this README and the GitHub profile |
 | `content/portfolio.json` | Project content and category assignments |
 | `scripts/build-portfolio.mjs` | Generates portfolio cards, collections, case studies, and sitemap |
+| `scripts/enrich-seo.mjs` | Adds any missing SEO/analytics tags after the portfolio build (idempotent) |
+| `app/sitemap.ts` | Next.js `/sitemap.xml` route (same URL list as `public/sitemap.xml`) |
+| `public/google101e27485f8ce869.html` | Google Search Console site verification file |
 | `public/prototypes/` | Interactive portfolio concepts |
 
 When changing homepage search or sharing metadata, keep the HTML `<head>` and `app/layout.tsx` consistent.
+
+> **Complete handoff pack:** [GOOGLE-SETUP.md](GOOGLE-SETUP.md) contains every Google
+> resource (GTM/GA4 IDs, verification file, snippets, robots/sitemap contents), a full
+> file map, and step‑by‑step instructions for Search Console, Analytics, deployment and
+> maintenance.
+
+## Search visibility & analytics
+
+The site is configured for Google Search and Google Analytics:
+
+| Item | Value / location |
+| --- | --- |
+| Canonical domain | `https://artiosis.com` — `www.artiosis.com` 308-redirects to the apex domain in `middleware.ts` |
+| Google Tag Manager | `GTM-TBN32QPK` — head snippet on every static page plus the `<noscript>` fallback |
+| Google Analytics 4 | `G-F4W9JGFW96` — fired by the GA4 tag inside the GTM container, so no separate `gtag.js` tag is needed |
+| Search Console verification | `public/google101e27485f8ce869.html` (served at `https://artiosis.com/google101e27485f8ce869.html`) |
+| Robots | `public/robots.txt` — allows the site, blocks `/artiosis-final.html`, and points to the sitemap |
+| Sitemap | `public/sitemap.xml` and `app/sitemap.ts` — both list the same 27 indexable URLs |
+| On-page SEO | every indexable page has a title, description, canonical URL, Open Graph tags, Twitter card, and JSON-LD structured data |
+
+`scripts/enrich-seo.mjs` runs after `scripts/build-portfolio.mjs` through `npm run portfolio`. It is idempotent: it only adds tags that are missing, so regenerating the portfolio pages does not drop the SEO or analytics tags.
+
+After a deployment, submit `https://artiosis.com/sitemap.xml` in Google Search Console and use **URL Inspection → Request indexing** for the main pages. GA4 page views and events are managed inside the GTM container.
 
 ## Run locally
 
@@ -92,7 +118,7 @@ The homepage displays four category cards with hover previews and manual slide c
 
 1. Add project images under `public/projects/<project-slug>/`: `cover.webp` and numbered detail images.
 2. Add an entry to `content/portfolio.json`, including its category, description, detail captions, and image path. Projects appear in their category collection and the matching homepage slider. Adding a project does not add another homepage card. Use `kind: "design-study"` internally for new prototypes; the cards display their service category.
-3. Run `npm run portfolio` to regenerate the homepage selection, portfolio archive, case-study pages, and sitemap. This also runs automatically before `npm run build`.
+3. Run `npm run portfolio` to regenerate the homepage selection, portfolio archive, case-study pages, and sitemap. It also enriches every static page with any missing SEO/analytics tags, and runs automatically before `npm run build`.
 4. Check desktop and mobile layouts before publishing.
 
 Interactive design studies live in `public/prototypes/`. They demonstrate interface behavior with illustrative data and do not connect to a live AI service.
