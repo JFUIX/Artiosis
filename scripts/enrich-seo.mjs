@@ -9,6 +9,7 @@
 //  - Twitter card tags
 //  - JSON-LD structured data (only when the page has none)
 //  - Google Tag Manager <noscript> fallback (the head snippet is already in place)
+//  - dataLayer events for GA4 key events (contact_click, whatsapp_click, generate_lead)
 //
 // Pages with <meta name="robots" content="noindex..."> are left alone apart
 // from the GTM fallback.
@@ -26,6 +27,43 @@ const OG_IMAGE_ALT = 'Artiosis web design and AI automation agency';
 
 const GTM_HEAD = `<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>`;
 const GTM_BODY = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>`;
+
+// Pushes GA4 key-event payloads into the GTM dataLayer. GTM turns them into
+// GA4 events with matching triggers/tags (contact_click, whatsapp_click,
+// generate_lead), so the site stays free of a second gtag.js snippet.
+const EVENTS_SCRIPT = `<script id="analytics-events">
+(function () {
+  if (window.__artiosisEvents) return;
+  window.__artiosisEvents = true;
+  var dl = window.dataLayer = window.dataLayer || [];
+  function send(name, params) {
+    var payload = { event: name };
+    if (params) for (var key in params) payload[key] = params[key];
+    dl.push(payload);
+  }
+  function textOf(node) { return (node.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 60); }
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('mailto:') === 0) {
+      send('contact_click', { method: 'email', link_url: href, link_text: textOf(link) });
+    } else if (/wa\\.me|whatsapp\\.com/i.test(href)) {
+      send('whatsapp_click', { link_url: href, link_text: textOf(link) });
+    } else if (/instagram\\.com/i.test(href)) {
+      send('contact_click', { method: 'instagram', link_url: href, link_text: textOf(link) });
+    } else if (/linkedin\\.com/i.test(href)) {
+      send('contact_click', { method: 'linkedin', link_url: href, link_text: textOf(link) });
+    }
+  }, true);
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || form.id !== 'inquiry') return;
+    send('generate_lead', { form_id: 'inquiry', service: document.getElementById('service') ? document.getElementById('service').value : '' });
+  }, true);
+})();
+</script>`;
 
 const descriptionOverrides = {
   'privacy-policy.html':
@@ -171,6 +209,12 @@ for (const file of walk(publicDir)) {
   // Google Tag Manager <noscript> fallback, directly after <body>.
   if (!/googletagmanager\.com\/ns\.html/i.test(html)) {
     html = html.replace(/<body([^>]*)>/i, (_m, attrs) => `<body${attrs}>${GTM_BODY}`);
+  }
+
+  // GA4 key-event tracking (dataLayer pushes consumed by GTM).
+  if (!/id=["']analytics-events["']/i.test(html) && !noindex) {
+    const close = html.lastIndexOf('</body>');
+    if (close !== -1) html = `${html.slice(0, close)}${EVENTS_SCRIPT}\n${html.slice(close)}`;
   }
 
   if (!noindex) {
