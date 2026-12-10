@@ -69,7 +69,7 @@ The site is configured for Google Search and Google Analytics:
 | Item | Value / location |
 | --- | --- |
 | Canonical domain | `https://artiosis.com` — `www.artiosis.com` 308-redirects to the apex domain in `middleware.ts` |
-| Google Tag Manager | `GTM-TBN32QPK` — head snippet on every static page plus the `<noscript>` fallback |
+| Google Tag Manager | `GTM-T82RCRMC` — head snippet on every static page plus the `<noscript>` fallback |
 | Google Analytics 4 | `G-F4W9JGFW96` — fired by the GA4 tag inside the GTM container, so no separate `gtag.js` tag is needed |
 | Search Console verification | `public/google101e27485f8ce869.html` (served at `https://artiosis.com/google101e27485f8ce869.html`) |
 | Robots | `public/robots.txt` — allows the site, blocks `/artiosis-final.html`, and points to the sitemap |

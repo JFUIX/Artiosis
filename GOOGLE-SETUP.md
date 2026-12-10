@@ -33,7 +33,7 @@
 | Canonical domain | `https://artiosis.com` |
 | `www` handling | `www.artiosis.com` → 308 redirect to `https://artiosis.com` (`middleware.ts`) |
 | Hosting | Vercel, auto‑deploys from GitHub `JFUIX/Artiosis` (`main`) |
-| Google Tag Manager | `GTM-TBN32QPK` |
+| Google Tag Manager | `GTM-T82RCRMC` |
 | Google Analytics 4 | `G-F4W9JGFW96` — fired by the GA4 tag **inside** the GTM container |
 | Search Console verification | `/google101e27485f8ce869.html` |
 | Sitemap | `https://artiosis.com/sitemap.xml` — 27 indexable URLs |
@@ -43,7 +43,13 @@
 | Non‑indexed | `public/prototypes/*` (`noindex,nofollow`) and `/artiosis-final.html` (blocked in robots; `/` renders it via rewrite) |
 
 > **Do not add a separate `gtag.js` snippet for GA4.** The GA4 tag already lives inside
-> GTM `GTM-TBN32QPK`; adding `gtag.js` too would double‑count page views.
+> GTM `GTM-T82RCRMC`; adding `gtag.js` too would double‑count page views.
+>
+> **Container history:** the pages used to load `GTM-TBN32QPK`, which is not accessible
+> from the Google accounts signed in on this machine (it belongs to another Google
+> account). `GTM-T82RCRMC` — in the **Artiosis** GTM account — runs the same Google tag
+> for `G-F4W9JGFW96`, so switching kept tracking identical while making the container
+> manageable. To publish event tags you must edit `GTM-T82RCRMC`.
 
 ---
 
@@ -54,7 +60,7 @@
 Paste once per page, as the first item inside `<head>`:
 
 ```html
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBN32QPK"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T82RCRMC"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
 ```
 
@@ -63,7 +69,7 @@ Paste once per page, as the first item inside `<head>`:
 Paste once per page, immediately after the opening `<body>` tag:
 
 ```html
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBN32QPK" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T82RCRMC" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 ```
 
 ### 2.3 Per‑page SEO head template
@@ -370,7 +376,7 @@ A push to `main` starts a production deployment automatically. When it finishes:
 
 GA4 is already connected — the container is published and the site loads it.
 
-1. Open <https://tagmanager.google.com> → container **GTM-TBN32QPK**.
+1. Open <https://tagmanager.google.com> → container **GTM-T82RCRMC**.
 2. Confirm there is a **GA4 Configuration / Google tag** with measurement ID
    **`G-F4W9JGFW96`**, triggered on **All Pages**.
 3. Click **Preview**, enter `https://artiosis.com`, and confirm the container loads
@@ -494,7 +500,7 @@ console.log(`Sitemap URLs: ${locs.length}`, dupes.length ? `Duplicates: ${dupes}
 | Symptom | Likely cause / fix |
 | --- | --- |
 | GA4 Realtime shows nothing | Container not published, tag paused, consent blocker, or an ad blocker in the test browser. Test in Preview mode and an incognito window with blockers off. |
-| Duplicate page views | A separate `gtag.js`/GA4 snippet was added alongside GTM. Remove the extra snippet; keep only GTM `GTM-TBN32QPK`. |
+| Duplicate page views | A separate `gtag.js`/GA4 snippet was added alongside GTM. Remove the extra snippet; keep only GTM `GTM-T82RCRMC`. |
 | Search Console can’t verify | `google101e27485f8ce869.html` must be at the site root and return the exact line — no redirect, no 404. Confirm the latest deployment is live. |
 | Sitemap shows 5 URLs | The old `app/sitemap.ts` is deployed. Push the updated `app/sitemap.ts` (27 URLs) and redeploy. |
 | New project missing from sitemap | The project wasn’t added to `content/portfolio.json`, or `npm run portfolio` wasn’t run before committing. |
@@ -583,10 +589,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript
           dangerouslySetInnerHTML={{
             __html:
-              '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBN32QPK" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>',
+              '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T82RCRMC" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>',
           }}
         />
-        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-TBN32QPK" strategy="afterInteractive" />
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-T82RCRMC" strategy="afterInteractive" />
         <Script id="google-tag" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}</Script>
         {children}
       </body>
@@ -705,7 +711,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 const SITE = 'https://artiosis.com';
-const GTM_ID = 'GTM-TBN32QPK';
+const GTM_ID = 'GTM-T82RCRMC';
 const OG_IMAGE = `${SITE}/artiosis-social.png`;
 const OG_IMAGE_ALT = 'Artiosis web design and AI automation agency';
 
