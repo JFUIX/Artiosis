@@ -13,7 +13,21 @@
     "featured": true,
     "kind": "design-study",
     "image": "/projects/forma/cover.webp",
-    "prototype": "/prototypes/forma.html"
+    "prototype": "/prototypes/forma.html",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "Forma explores how a marketing website can feel editorial without becoming slow. The goal was a calm, confident page structure that reads clearly on a wide desktop screen and holds together on a phone."
+      },
+      {
+        "h": "What we designed",
+        "p": "Deep ink tones carry the layout while warm peach accents mark the moments that matter: headlines, links and calls to action. Typography does the heavy lifting, with generous spacing and a clear visual hierarchy rather than decorative clutter."
+      },
+      {
+        "h": "What makes it work",
+        "p": "A single responsive structure adapts from desktop to mobile without losing the editorial feel. The palette complements the Artiosis identity without copying it, so the study reads as a brand of its own."
+      }
+    ]
   },
   {
     "slug": "orange-navy-identity",
@@ -43,7 +57,21 @@
     ],
     "featured": true,
     "kind": "project",
-    "image": "/projects/orange-navy-identity/cover.webp"
+    "image": "/projects/orange-navy-identity/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "The project needed an identity with enough character to survive repetition across packaging, stationery and everyday print. The starting point was a simple, high-contrast pairing of orange and navy."
+      },
+      {
+        "h": "What we designed",
+        "p": "Bold colour blocking, a confident wordmark and illustrated details give the system a playful, recognisable voice. The same building blocks scale from a label to a letterhead without redrawing the idea."
+      },
+      {
+        "h": "What makes it work",
+        "p": "Consistency comes from restraint: two core colours, one type hierarchy and a small set of illustrated motifs. That makes the identity easy to apply and instantly recognisable."
+      }
+    ]
   },
   {
     "slug": "plant-shop-app",
@@ -73,7 +101,21 @@
     ],
     "featured": true,
     "kind": "project",
-    "image": "/projects/plant-shop-app/cover.webp"
+    "image": "/projects/plant-shop-app/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "The interface had to make browsing plants feel calm rather than overwhelming. Discovery and product information needed to sit in one clear visual system, not compete for attention."
+      },
+      {
+        "h": "What we designed",
+        "p": "A light, botanical palette, soft spacing and a clear product hierarchy guide the eye from a broad collection to a single plant. Product detail keeps the essentials close: care, size and price."
+      },
+      {
+        "h": "What makes it work",
+        "p": "The layout reduces the effort of choosing. Clear grouping, consistent cards and a quiet colour scheme keep focus on the products themselves."
+      }
+    ]
   },
   {
     "slug": "food-ordering-app",
@@ -103,7 +145,21 @@
     ],
     "featured": false,
     "kind": "project",
-    "image": "/projects/food-ordering-app/cover.webp"
+    "image": "/projects/food-ordering-app/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "A mobile interface had to move a hungry user from browsing to buying quickly, without making the screen feel crowded. Food discovery and purchase actions needed to share one rhythm."
+      },
+      {
+        "h": "What we designed",
+        "p": "Appetising imagery sets the tone, while consistent controls and focused product cards keep the path to purchase obvious. Colour and spacing separate categories without adding noise."
+      },
+      {
+        "h": "What makes it work",
+        "p": "The design uses strong visual rhythm to guide attention: image, name, price, action. Repeating that pattern makes the app predictable and fast to use."
+      }
+    ]
   },
   {
     "slug": "labarre",
@@ -111,7 +167,7 @@
     "label": "Labarre / Brand identity",
     "category": "Branding",
     "file": "brand1.jpg",
-    "desc": "Muted color, geometric pattern, and thoughtful typography connect a bookstore-and-caf\u00e9 stationery collection.",
+    "desc": "Muted color, geometric pattern, and thoughtful typography connect a bookstore-and-café stationery collection.",
     "focus": "A recognizable identity across everyday print touchpoints.",
     "details": [
       "Notebook & identity",
@@ -133,7 +189,21 @@
     ],
     "featured": true,
     "kind": "project",
-    "image": "/projects/labarre/cover.webp"
+    "image": "/projects/labarre/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "Labarre needed an identity that could connect a bookstore and a cafe through everyday print. The challenge was a system that feels literary but still works on a notebook cover or a paper bag."
+      },
+      {
+        "h": "What we designed",
+        "p": "Muted colour, geometric pattern and thoughtful typography create a recognisable look across stationery. The pattern provides flexibility while the type keeps the voice consistent."
+      },
+      {
+        "h": "What makes it work",
+        "p": "A small kit of pattern, colour and type scales across touchpoints. Because the pieces share the same rhythm, the collection reads as one brand rather than separate items."
+      }
+    ]
   },
   {
     "slug": "night-travel",
@@ -163,7 +233,21 @@
     ],
     "featured": false,
     "kind": "project",
-    "image": "/projects/night-travel/cover.webp"
+    "image": "/projects/night-travel/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "This illustration study set out to capture the quiet mood of travel after dark. The scene needed atmosphere first: light, depth and a sense of place."
+      },
+      {
+        "h": "What we designed",
+        "p": "Deep blues form the base, warm light draws the eye, and expressive landscape textures add depth. Composition leads the viewer through the scene rather than listing details."
+      },
+      {
+        "h": "What makes it work",
+        "p": "Contrast between cool shadow and warm light does the storytelling. The result is a single image that suggests a journey without needing words."
+      }
+    ]
   },
   {
     "slug": "curious",
@@ -193,7 +277,21 @@
     ],
     "featured": false,
     "kind": "project",
-    "image": "/projects/curious/cover.webp"
+    "image": "/projects/curious/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "Curious needed a compact identity with a memorable shape. The symbol had to work small, at favicon size, and still feel friendly and distinctive at full scale."
+      },
+      {
+        "h": "What we designed",
+        "p": "A bold letterform is combined with a playful animal silhouette, using contrasting colour to separate the two. The wordmark locks up cleanly with the symbol."
+      },
+      {
+        "h": "What makes it work",
+        "p": "The mark is simple enough to remember and flexible enough to sit beside a wordmark. One recognisable shape carries the personality."
+      }
+    ]
   },
   {
     "slug": "promptopia",
@@ -223,7 +321,21 @@
     ],
     "featured": true,
     "kind": "project",
-    "image": "/projects/promptopia/cover.webp"
+    "image": "/projects/promptopia/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "A prompt-discovery platform needed an interface that made browsing feel effortless. The priority was a clear entry point and a hierarchy that keeps many prompts readable."
+      },
+      {
+        "h": "What we designed",
+        "p": "A focused layout leads with a strong headline, then organises prompts for scanning and search. Consistent cards and clear labels make discovery and creation feel connected."
+      },
+      {
+        "h": "What makes it work",
+        "p": "The hierarchy answers the first question, what is this, before offering the many. Search and discovery stay close, so the platform feels useful from the first screen."
+      }
+    ]
   },
   {
     "slug": "resorsify",
@@ -253,7 +365,21 @@
     ],
     "featured": false,
     "kind": "project",
-    "image": "/projects/resorsify/cover.webp"
+    "image": "/projects/resorsify/cover.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "The landing page had to make a strong first impression and explain a product quickly. The design needed to balance illustration, navigation and a clear call to action."
+      },
+      {
+        "h": "What we designed",
+        "p": "A purple-led palette, confident scale and an illustrated product story carry the hero. Navigation stays clear and the primary action contrasts against the surrounding colour."
+      },
+      {
+        "h": "What makes it work",
+        "p": "Colour and scale set the mood, while the illustration explains the product at a glance. The action stands out because everything around it is composed to point at it."
+      }
+    ]
   },
   {
     "slug": "food-social",
@@ -271,7 +397,21 @@
     "extension": true,
     "featured": false,
     "kind": "project",
-    "image": "/projects/food-social/detail-1.webp"
+    "image": "/projects/food-social/detail-1.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "The social campaign had to translate a food brand into a feed without losing its appetite. Each post needed to feel part of one recognisable set."
+      },
+      {
+        "h": "What we designed",
+        "p": "Bold colour, food illustration and concise headlines give the campaign a consistent voice. A small set of layouts repeats across the feed, adapted to each message."
+      },
+      {
+        "h": "What makes it work",
+        "p": "Repetition builds recognition. A shared palette and illustration style let individual posts stand alone while still reading as one campaign."
+      }
+    ]
   },
   {
     "slug": "labarre-social",
@@ -279,7 +419,7 @@
     "label": "Labarre / Social media",
     "category": "Social media",
     "file": null,
-    "desc": "A coordinated social campaign bringing Labarre\u2019s literary character, muted palette, and geometric patterns into the feed.",
+    "desc": "A coordinated social campaign bringing Labarre’s literary character, muted palette, and geometric patterns into the feed.",
     "focus": "Literary typography, geometric pattern, and a connected visual rhythm.",
     "details": [
       "Brand story",
@@ -289,7 +429,21 @@
     "extension": true,
     "featured": true,
     "kind": "project",
-    "image": "/projects/labarre-social/detail-1.webp"
+    "image": "/projects/labarre-social/detail-1.webp",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "The campaign extended Labarre’s literary identity into social, where the brand needed to feel consistent with its print stationery."
+      },
+      {
+        "h": "What we designed",
+        "p": "Literary typography, the muted palette and geometric patterns from the identity carry into the feed. Messages are arranged in a connected visual rhythm rather than isolated tiles."
+      },
+      {
+        "h": "What makes it work",
+        "p": "The same pattern-and-type logic that works on paper works on screen. The feed feels like a natural extension of the brand, not a separate campaign."
+      }
+    ]
   },
   {
     "slug": "relay",
@@ -305,6 +459,20 @@
     "featured": false,
     "kind": "design-study",
     "image": "/projects/relay/cover.webp",
-    "prototype": "/prototypes/relay.html"
+    "prototype": "/prototypes/relay.html",
+    "story": [
+      {
+        "h": "The brief",
+        "p": "Relay explores what a focused AI workspace could look like. The aim was less clutter and clearer daily priorities, with interactions that feel calm and structured. All interactions and data are illustrative."
+      },
+      {
+        "h": "What we designed",
+        "p": "A midnight-blue foundation and soft lavender accents separate structure from action. Clear priorities, focused conversations and a structured layout keep the workspace legible."
+      },
+      {
+        "h": "What makes it work",
+        "p": "The interface reduces friction by showing what matters first. Consistent panels and a restrained palette make a dense workspace feel calm."
+      }
+    ]
   }
 ]
