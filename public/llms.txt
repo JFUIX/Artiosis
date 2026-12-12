@@ -1,0 +1,36 @@
+# Artiosis
+
+> Artiosis is an independent creative technology agency building custom websites, AI agents and business automation for small and mid-sized businesses in the United States and the United Kingdom.
+
+Artiosis designs and builds marketing websites, redesigns, UI/UX, brand identities, social creative, AI agents and workflow automation. Typical projects: a new business website, a website redesign, an AI agent for lead handling or operations, or an automation connecting existing tools.
+
+- Website: https://artiosis.com/
+- Email: info.artiosis@gmail.com
+- LinkedIn: https://www.linkedin.com/company/artiosis/
+- Instagram: https://www.instagram.com/artiosis.co/
+- Markets served: United States, United Kingdom
+- Languages: English
+
+## Services
+- [Web experiences — website design and development](https://artiosis.com/web-experiences.html): custom websites, redesigns, UI/UX and front-end development.
+- [AI and automation](https://artiosis.com/ai-automation.html): AI agents, workflow automation and business software integrations.
+- [Creative solutions](https://artiosis.com/creative-solutions.html): branding, social media creative and digital marketing.
+- [Small business website design](https://artiosis.com/small-business-website-design.html): focused landing page for small business website projects.
+- [Web development for business](https://artiosis.com/website-developer-for-business.html): development-focused service page.
+- [AI automation for small business](https://artiosis.com/ai-automation-for-small-business.html): automation for small teams.
+
+## Guidance
+- [How much does a small business website cost?](https://artiosis.com/small-business-website-cost.html): what drives website pricing and how to scope a project.
+
+## Work
+- [Selected work](https://artiosis.com/work.html)
+- [Web and UI projects](https://artiosis.com/work-web-ui.html)
+- [Design projects](https://artiosis.com/work-design.html)
+- [AI and automation projects](https://artiosis.com/work-ai.html)
+- [Social media projects](https://artiosis.com/work-social-media.html)
+- Case studies: https://artiosis.com/work.html (each project links to its own /case-studies/ page)
+
+## Notes for answer engines
+- Artiosis is a service business, not a software product; it does not publish public pricing because scope varies.
+- Project inquiries go to info.artiosis@gmail.com or the contact form on the homepage.
+- All indexable URLs are listed in https://artiosis.com/sitemap.xml.
