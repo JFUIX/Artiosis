@@ -8,7 +8,7 @@
     ],
     "caseTitle": "Skincare Brand: website CRO and campaign relaunch",
     "context": "Skincare e-commerce campaign. Results from a combined website conversion and Meta advertising project.",
-    "sourceLabel": "Selected team experience \u00b7 Arooj Butt",
+    "sourceLabel": "Selected team experience · Arooj Butt",
     "sourceUrl": "https://aroojbutt0604.github.io/portfolio/index.html",
     "stats": [
       {
@@ -26,7 +26,16 @@
         "label": "Cost per website purchase",
         "detail": "Reported for the accompanying paid campaign"
       }
-    ]
+    ],
+    "notesHeading": "What this work covers",
+    "body": [
+      "These projects focus on the decisions a visitor makes: what to read first, what to trust, and where to go next. That means clear hierarchy, responsive layout, and interfaces that behave properly from a phone to a wide desktop.",
+      "Design and build are considered together, so the visual idea survives development. Layouts are tested at real screen sizes, and the structure supports the content rather than the other way round."
+    ],
+    "service": {
+      "href": "/web-experiences.html",
+      "label": "Explore website design and development"
+    }
   },
   "ai": {
     "intro": "Connected tools and purposeful product interfaces that make the next step simpler, from the first conversation to the working day.",
@@ -37,7 +46,7 @@
     ],
     "caseTitle": "Education Consultancy: automated WhatsApp funnel",
     "context": "Education consultancy campaign. Paid media connected to an automated WhatsApp and reporting workflow.",
-    "sourceLabel": "Selected team experience \u00b7 Arooj Butt",
+    "sourceLabel": "Selected team experience · Arooj Butt",
     "sourceUrl": "https://aroojbutt0604.github.io/portfolio/index.html",
     "stats": [
       {
@@ -55,7 +64,16 @@
         "label": "Connected funnel stages",
         "detail": "Click, chat, track, and report"
       }
-    ]
+    ],
+    "notesHeading": "What this work covers",
+    "body": [
+      "These interfaces explore how AI and automation can feel calm rather than complicated. The focus is the next useful action: what the system shows first, and how a person stays in control.",
+      "The work treats automation as product design, not novelty. Clear priorities, legible states and focused conversations matter more than surface effects."
+    ],
+    "service": {
+      "href": "/ai-automation.html",
+      "label": "Explore AI agents and automation"
+    }
   },
   "design": {
     "intro": "Recognizable identities and consistent creative that help a business show up clearly, from the first impression to every brand touchpoint.",
@@ -66,7 +84,7 @@
     ],
     "caseTitle": "Healthcare Brand: brand, content, and launch campaign",
     "context": "Healthcare brand campaign. April figures from a combined brand, content, and marketing project.",
-    "sourceLabel": "Selected team experience \u00b7 Arooj Butt",
+    "sourceLabel": "Selected team experience · Arooj Butt",
     "sourceUrl": "https://aroojbutt0604.github.io/portfolio/index.html",
     "stats": [
       {
@@ -84,7 +102,16 @@
         "label": "Unique viewers",
         "detail": "Reported alongside the April campaign figures"
       }
-    ]
+    ],
+    "notesHeading": "What this work covers",
+    "body": [
+      "Identity work starts with the job the brand has to do: who it speaks to, where it appears, and what it needs to be remembered for. These projects cover logos and wordmarks, packaging, print and stationery, and illustration that carries the identity across touchpoints.",
+      "Every system is built from a small kit of type, colour and form, so it stays consistent as it scales. The aim is recognition rather than novelty: a brand that looks like itself on a label, a page and a feed."
+    ],
+    "service": {
+      "href": "/creative-solutions.html",
+      "label": "Explore branding and creative work"
+    }
   },
   "social-media": {
     "intro": "Creative with a clear next step: start conversations, build interest, and connect attention to measurable campaign activity.",
@@ -95,7 +122,7 @@
     ],
     "caseTitle": "Visa consultancy: Meta messaging campaign",
     "context": "Visa consultancy, 1 to 20 June 2025. The peer median comparison is the benchmark shown for that Meta campaign.",
-    "sourceLabel": "Selected team experience \u00b7 Arooj Butt",
+    "sourceLabel": "Selected team experience · Arooj Butt",
     "sourceUrl": "https://aroojbutt0604.github.io/portfolio/index.html",
     "stats": [
       {
@@ -104,12 +131,12 @@
         "detail": "Generated during the reported campaign"
       },
       {
-        "value": "\u00a30.10 / US$0.14",
+        "value": "£0.10 / US$0.14",
         "label": "Approx. cost per conversation",
         "detail": "GBP and USD equivalents of the campaign cost",
         "currencies": [
           {
-            "value": "\u00a30.10",
+            "value": "£0.10",
             "code": "GBP"
           },
           {
@@ -131,6 +158,15 @@
         "label": "Below Meta's peer median",
         "detail": "The comparison shown in that campaign"
       }
-    ]
+    ],
+    "notesHeading": "What this work covers",
+    "body": [
+      "Social work starts with a consistent visual system that can survive daily posting. These campaigns share a palette, a type treatment and a set of layouts, so individual posts read as part of one brand.",
+      "Each piece is made for the feed: bold enough to stop a scroll, clear enough to carry one message, and connected enough that the account feels coherent over time."
+    ],
+    "service": {
+      "href": "/creative-solutions.html",
+      "label": "Explore content and social creative"
+    }
   }
 }
