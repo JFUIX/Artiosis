@@ -1,5 +1,51 @@
 [
   {
+    "slug": "secret-space",
+    "name": "Secret Space",
+    "label": "Secret Space / Website development concept",
+    "category": "Web & UI",
+    "desc": "A Birmingham venue concept that connects four rooms, upcoming events and private hire enquiries.",
+    "focus": "A concert photograph sets the tone. Four colour-coded cards then help visitors find the space that suits their event.",
+    "details": [
+      "Venue use cases",
+      "Mobile homepage"
+    ],
+    "featured": false,
+    "kind": "website-concept",
+    "image": "/projects/secret-space/cover.webp",
+    "source": "https://github.com/JFUIX/Secretspace.co",
+    "demo": "https://jfuix.github.io/Secretspace.co/",
+    "story": [
+      {
+        "h": "Two reasons to visit",
+        "p": "A guest can browse upcoming events, while an organiser can jump straight to the hire form. Both routes start on the opening screen."
+      }
+    ]
+  },
+  {
+    "slug": "gain-shred",
+    "name": "Gain Shred Gym",
+    "label": "Gain Shred Gym / Website development concept",
+    "category": "Web & UI",
+    "desc": "A gym website concept with membership comparisons, a working BMI calculator and a black-and-lime training gallery.",
+    "focus": "The lime accent carries from the wordmark to the lights in the hero image. Three training photographs introduce the equipment, workouts and community.",
+    "details": [
+      "Training gallery",
+      "Mobile homepage"
+    ],
+    "featured": false,
+    "kind": "website-concept",
+    "image": "/projects/gain-shred/cover.webp",
+    "source": "https://github.com/JFUIX/Gainshred",
+    "demo": "https://jfuix.github.io/Gainshred/",
+    "story": [
+      {
+        "h": "A plan at a glance",
+        "p": "Visitors can compare three membership lengths and try the calculator in metric or imperial units. The demo uses AI-generated photography and does not take bookings."
+      }
+    ]
+  },
+  {
     "slug": "crumble-cookies",
     "name": "CrumbleCookies by Tim",
     "label": "CrumbleCookies by Tim / Website development concept",
