@@ -1,5 +1,49 @@
 [
   {
+    "slug": "crumble-cookies",
+    "name": "CrumbleCookies by Tim",
+    "label": "CrumbleCookies by Tim / Website development concept",
+    "category": "Web & UI",
+    "desc": "A bakery website concept with a three-flavour menu and a direct path to email or Instagram orders.",
+    "focus": "A dark plum background and warm pink accents put the cookies first. On mobile, each flavour gets its own card with room for a short description.",
+    "details": [
+      "Mobile flavour menu",
+      "Ordering steps"
+    ],
+    "featured": false,
+    "kind": "website-concept",
+    "image": "/projects/crumble-cookies/cover.webp",
+    "source": "https://github.com/JFUIX/CrumbleCookiesbyTim",
+    "story": [
+      {
+        "h": "From menu to message",
+        "p": "Visitors can browse flavours, choose a quantity and send a message. The site explains what to include before opening a conversation with the bakery."
+      }
+    ]
+  },
+  {
+    "slug": "shane-foundation",
+    "name": "The Shane Foundation",
+    "label": "The Shane Foundation / Website development concept",
+    "category": "Web & UI",
+    "desc": "An independent nonprofit homepage redesign that brings awareness resources, research and a personal story into one mobile-friendly page.",
+    "focus": "A navy and cream palette separates the mission from the resource cards. Large serif headings and short action labels make each section easy to scan.",
+    "details": [
+      "Mission and resource cards",
+      "Story and research links"
+    ],
+    "featured": false,
+    "kind": "website-concept",
+    "image": "/projects/shane-foundation/cover.webp",
+    "source": "https://github.com/JFUIX/TSF",
+    "story": [
+      {
+        "h": "Two routes into the material",
+        "p": "The mobile layout gives the personal story and research their own illustrated cards. Readers can choose a starting point without navigating a long menu."
+      }
+    ]
+  },
+  {
     "slug": "forma",
     "name": "A little more intention.",
     "label": "Forma / Web & UI",
