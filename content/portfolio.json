@@ -1,5 +1,27 @@
 [
   {
+    "slug": "trainerx",
+    "name": "TrainerX.io",
+    "label": "TrainerX.io / Gym management homepage",
+    "category": "Web & UI",
+    "desc": "A responsive homepage for gym owners to explore membership management, attendance tracking and fee collection.",
+    "focus": "The opening screen pairs a short introduction with a dashboard preview. On phones, the dashboard moves below the trial and demo buttons so visitors can read the pitch first.",
+    "details": [
+      "Dashboard preview on the homepage",
+      "Mobile homepage"
+    ],
+    "featured": false,
+    "kind": "product-homepage",
+    "image": "/projects/trainerx/cover.webp",
+    "demo": "https://trainerx-app-production.up.railway.app/",
+    "story": [
+      {
+        "h": "A closer look before signing up",
+        "p": "The sample dashboard shows weekly activity, membership status and recent payments. Visitors can see how the product presents information before choosing a trial or booking a demo."
+      }
+    ]
+  },
+  {
     "slug": "secret-space",
     "name": "Secret Space",
     "label": "Secret Space / Website development concept",
@@ -19,29 +41,6 @@
       {
         "h": "Two reasons to visit",
         "p": "A guest can browse upcoming events, while an organiser can jump straight to the hire form. Both routes start on the opening screen."
-      }
-    ]
-  },
-  {
-    "slug": "gain-shred",
-    "name": "Gain Shred Gym",
-    "label": "Gain Shred Gym / Website development concept",
-    "category": "Web & UI",
-    "desc": "A gym website concept with membership comparisons, a working BMI calculator and a black-and-lime training gallery.",
-    "focus": "The lime accent carries from the wordmark to the lights in the hero image. Three training photographs introduce the equipment, workouts and community.",
-    "details": [
-      "Training gallery",
-      "Mobile homepage"
-    ],
-    "featured": false,
-    "kind": "website-concept",
-    "image": "/projects/gain-shred/cover.webp",
-    "source": "https://github.com/JFUIX/Gainshred",
-    "demo": "https://jfuix.github.io/Gainshred/",
-    "story": [
-      {
-        "h": "A plan at a glance",
-        "p": "Visitors can compare three membership lengths and try the calculator in metric or imperial units. The demo uses AI-generated photography and does not take bookings."
       }
     ]
   },
