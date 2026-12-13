@@ -47,6 +47,7 @@ const EVENTS_SCRIPT = `<script id="analytics-events">
     var link = target && target.closest ? target.closest('a[href]') : null;
     if (!link) return;
     var href = link.getAttribute('href') || '';
+    if (link.closest('#formstatus')) return;
     if (href.indexOf('mailto:') === 0) {
       send('contact_click', { method: 'email', link_url: href, link_text: textOf(link) });
     } else if (/wa\\.me|whatsapp\\.com/i.test(href)) {
@@ -57,7 +58,7 @@ const EVENTS_SCRIPT = `<script id="analytics-events">
       send('contact_click', { method: 'linkedin', link_url: href, link_text: textOf(link) });
     }
   }, true);
-  document.addEventListener('submit', function (event) {
+  document.addEventListener('inquiry-accepted', function (event) {
     var form = event.target;
     if (!form || form.id !== 'inquiry') return;
     send('generate_lead', { form_id: 'inquiry', service: document.getElementById('service') ? document.getElementById('service').value : '' });

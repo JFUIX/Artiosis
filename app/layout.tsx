@@ -3,8 +3,8 @@ import './globals.css';
 import Script from 'next/script';
 
 const siteUrl = 'https://artiosis.com';
-const title = 'Artiosis | Web Design & AI Automation Agency';
-const description = 'Artiosis creates custom websites, AI automations and digital solutions for growing businesses in the US and UK. Explore our work and start a project.';
+const title = 'Website Design & AI Automation Agency | Artiosis';
+const description = 'Explore Artiosis website packages from $599, social media marketing from $149 a month excluding ad spend, and AI automation for US and UK businesses.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

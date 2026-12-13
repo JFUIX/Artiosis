@@ -29,7 +29,7 @@ Clickable Email, Instagram, and LinkedIn cards sit alongside a guided project in
 - Four borderless portfolio category cards with hover transitions, arrow controls, and touch swipes.
 - Dedicated Design, Web & UI, Social Media Marketing, and AI & Automation collections, with detailed project pages.
 - Clickable social and email cards, plus a floating WhatsApp contact panel.
-- A project inquiry form that prepares an email in the visitor’s email application.
+- A project inquiry form with direct submission and an email fallback.
 - Published [Privacy Policy](https://artiosis.com/privacy-policy.html) and [Terms & Conditions](https://artiosis.com/terms-and-conditions.html).
 - Search and social-sharing metadata, favicon assets, a sitemap, robots directives, Google Analytics (GA4 via Google Tag Manager), and Google Search Console verification.
 
@@ -104,7 +104,7 @@ The current static website does not require environment variables. External font
 
 ## Inquiry behavior
 
-The form opens a `mailto:` message with the visitor’s project details. The visitor must press **Send** in their email application to complete the inquiry. There is no server-side form submission, lead database, or automatic acknowledgment.
+Set RESEND_API_KEY and INQUIRY_FROM (verified sender) in Vercel and redeploy to enable /api/inquiry. Check delivery at info.artiosis@gmail.com. The form offers manual email on failure. Only provider acceptance triggers generate_lead. Verify GTM forwarding and inbox delivery separately.
 
 ## Deployment
 
