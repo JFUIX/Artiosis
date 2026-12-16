@@ -373,6 +373,8 @@ for (const file of walk(publicDir)) {
   });
   for (const [old,asset] of assets) if(old!==asset.next) html=html.replaceAll(old,asset.next);
   const project=portfolio.find(p=>rel==='case-studies/'+p.slug+'.html'), coll=collections[rel];
+  // The case heading already identifies independent website concepts; remove the duplicate visual notice only.
+  if(project&&project.source&&project.kind==='website-concept')html=html.replace('<div class="extension">Independent website concept by JFUIX. No client affiliation or endorsement is implied.</div>','');
   const seo=project?projectSEO[project.slug]:coll;
   if (seo) {
     const [title,desc]=seo;
