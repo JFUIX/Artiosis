@@ -402,6 +402,19 @@ for (const file of walk(publicDir)) {
   }
   if(crumbs && /<main\b[^>]*>/i.test(html)){
     innerCount++;
+    // Keep all indexable inner-page wordmarks identical to the homepage.
+    html=html.replace(/<header\b[^>]*>[\s\S]*?<\/header>/i,header=>header.replace(/<a\b([^>]*\bhref=["']\/["'][^>]*)>([\s\S]*?)<\/a>/i,(tag,attrs,label)=>{
+      if(!/artiosis/i.test(label))return tag;
+      if(!/\bclass=["']/.test(attrs))attrs+=' class="logo"';
+      else if(!/\bclass=["'][^"']*\blogo\b/.test(attrs))attrs=attrs.replace(/\bclass=(["'])(.*?)\1/i,(_,q,value)=>'class='+q+value+' logo'+q);
+      return '<a'+attrs+'>artiosis<b>.</b></a>';
+    }));
+    html=html.replace(/(<a\b(?=[^>]*\bclass=["'][^"']*\blogo\b)[^>]*>)[\s\S]*?(<\/a>)/gi,'$1artiosis<b>.</b>$2');
+    if(!/href=["']\/brand-dot\.css["']/i.test(html))html=html.replace('</head>','<link rel="stylesheet" href="/brand-dot.css"></head>');
+    if(!/fonts\.googleapis\.com\/css2[^"']*Inter/i.test(html))html=html.replace('</head>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></head>');
+    const compactArticle=rel==='small-business-website-cost.html';
+    const innerVisual='<style id="artiosis-inner-visual-consistency">header a.logo{font-family:Inter,Arial,sans-serif!important;font-size:31px!important;font-weight:800!important;letter-spacing:-1.7px!important;line-height:1.1!important;color:#fffef7!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}header a.logo b,.footbrand a.logo b{color:#82d9bb;font-weight:inherit}main h1,main h2,main h3{overflow-wrap:break-word}main img{max-width:100%}main a{overflow-wrap:break-word}@media(max-width:650px){header nav{flex-wrap:wrap;row-gap:10px}main h1{max-width:100%}main .seo-related li{max-width:100%}}'+(compactArticle?'header,footer{padding-inline:max(24px,calc((100% - 850px)/2 + 24px))}':'')+'</style>';
+    html=html.replace(/<style id="artiosis-inner-visual-consistency">[\s\S]*?<\/style>/g,'').replace('</head>',innerVisual+'</head>');
     html=html.replace(/<style id="inner-page-seo-navigation">[\s\S]*?<\/style>/g,'').replace('</head>',seoStyle+'</head>');
     html=html.replace(/<nav class="seo-breadcrumb"[\s\S]*?<\/nav>/g,'').replace(/<main\b[^>]*>/i,tag=>tag+breadcrumbHTML(crumbs));
     html=html.replace(/<a class="category-breadcrumb"[^>]*>[\s\S]*?<\/a>/g,'');
