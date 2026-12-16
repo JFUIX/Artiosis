@@ -429,3 +429,21 @@ for (const file of walk(publicDir)) {
 }
 if(portfolioCount!==portfolio.length+Object.keys(collections).length)throw Error('Unexpected portfolio page count: '+portfolioCount);
 console.log('Portfolio SEO: '+portfolioCount+' pages, '+innerCount+' breadcrumb trails, '+imgCount+' image references; originals preserved.');
+
+ // Remove only public outbound GitHub links (including GitHub Pages).
+ // Leave portfolio data, project images, internal links and non-GitHub demos untouched.
+ let removedGitHubLinks=0;
+ for (const file of walk(publicDir)) {
+   const before=fs.readFileSync(file,'utf8');
+   const html=before.replace(/<a\b([^>]*?)>([\s\S]*?)<\/a>/gi,(tag,attrs,label)=>{
+     const href=attrs.match(/\bhref\s*=\s*["']([^"']+)["']/i);
+     if(!href)return tag;
+     let url;try{url=new URL(href[1],SITE)}catch{return tag}
+     if(!/(^|\.)github\.(com|io)$/i.test(url.hostname))return tag;
+     removedGitHubLinks++;
+     if(/\bfooter-credit-inline\b/.test(attrs))return '<span class="footer-credit-inline" aria-label="Created by Jaffery" title="Created by Jaffery" style="display:inline-block">Jaffery</span>';
+     return '';
+   });
+   if(html!==before)fs.writeFileSync(file,html);
+ }
+ console.log('Removed '+removedGitHubLinks+' public GitHub links.');
