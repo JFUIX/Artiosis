@@ -42,3 +42,9 @@
   filter: invert(1);
   mix-blend-mode: screen;
 }
+
+/* The same specialist destinations already appear as visible footer links.
+   Suppress only the redundant button row; retain accessible navigation at the footer. */
+body:has(nav[aria-label="Explore services"]) .service-landing-links {
+  display: none !important;
+}
