@@ -285,6 +285,31 @@
       "source": "/services/software-development/",
       "destination": "/web-experiences.html",
       "permanent": true
+    },
+    {
+      "source": "/services/digital-marketing",
+      "destination": "/creative-solutions.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/northline-logistics.html",
+      "destination": "/work.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/crumble-cookies.html",
+      "destination": "/work.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/gain-shred.html",
+      "destination": "/work.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/shane-foundation.html",
+      "destination": "/work.html",
+      "permanent": true
     }
   ]
 }
