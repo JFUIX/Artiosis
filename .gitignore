@@ -5,5 +5,3 @@ out
 .env.*
 !.env.example
 .DS_Store
-
-/public/hero/sculpture.js
