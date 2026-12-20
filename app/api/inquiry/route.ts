@@ -31,20 +31,6 @@ export async function POST(req: Request) {
       signal: AbortSignal.timeout(8000)
     })
     if (!result.ok || !(await result.json()).id) return fail(502)
-    // Primary enquiry delivery is authoritative. A receipt is best-effort and
-    // must never cause a successfully delivered enquiry to be reported as failed.
-    let confirmationSent = false
-    try {
-      const receipt = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + RESEND_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: INQUIRY_FROM, to: [email], reply_to: 'info.artiosis@gmail.com',
-          subject: 'Your Artiosis enquiry has been received',
-          text: 'Thank you for considering Artiosis. We will review your requirements, contact you by email to discuss potential solutions, and prepare a tailored estimate. No obligation to proceed.' }),
-        signal: AbortSignal.timeout(2500)
-      })
-      confirmationSent = receipt.ok && Boolean((await receipt.json()).id)
-    } catch { /* Primary delivery already succeeded. */ }
-    return Response.json({ accepted: true, confirmationSent })
+    return Response.json({ accepted: true })
   } catch { return fail(502) }
 }
