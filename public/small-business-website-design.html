@@ -19,7 +19,7 @@
 <h1>Small Business Website Design Packages</h1>
 <p class="lead">Custom websites and redesigns from $599 USD, built for small businesses in the US and UK.</p>
 <p>Artiosis builds mobile-friendly websites for startups, independent businesses and service providers, working remotely with clients in the US and UK. Choose a one-time website package or request a fixed quote for a redesign or custom project. Hosting and ongoing maintenance are priced separately.</p>
-<a class="cta" href="#website-quote">Get a website quote ↗</a>
+<a class="cta" href="#website-quote">Get a Tailored Estimate ↗</a>
 <p><a href="#website-packages">Compare website packages and prices</a></p>
 
 <section class="section">
@@ -112,39 +112,7 @@
 <section class="section" id="website-quote">
 <h2>Request a website quote</h2>
 <p>Tell us about your business, the pages or features you need and any target launch date. For a redesign, include your current website address.</p>
-<a class="cta" href="/#contact">Open the project enquiry form ↗</a>
+<a class="cta" href="/#contact">Get a Tailored Estimate ↗</a>
 </section>
-</main><footer><a href="/">Artiosis</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-and-conditions.html">Terms</a></footer><script id="analytics-events">
-(function () {
-  if (window.__artiosisEvents) return;
-  window.__artiosisEvents = true;
-  var dl = window.dataLayer = window.dataLayer || [];
-  function send(name, params) {
-    var payload = { event: name };
-    if (params) for (var key in params) payload[key] = params[key];
-    dl.push(payload);
-  }
-  function textOf(node) { return (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
-  document.addEventListener('click', function (event) {
-    var target = event.target;
-    var link = target && target.closest ? target.closest('a[href]') : null;
-    if (!link) return;
-    var href = link.getAttribute('href') || '';
-    if (href.indexOf('mailto:') === 0) {
-      send('contact_click', { method: 'email', link_url: href, link_text: textOf(link) });
-    } else if (/wa\.me|whatsapp\.com/i.test(href)) {
-      send('whatsapp_click', { link_url: href, link_text: textOf(link) });
-    } else if (/instagram\.com/i.test(href)) {
-      send('contact_click', { method: 'instagram', link_url: href, link_text: textOf(link) });
-    } else if (/linkedin\.com/i.test(href)) {
-      send('contact_click', { method: 'linkedin', link_url: href, link_text: textOf(link) });
-    }
-  }, true);
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || form.id !== 'inquiry') return;
-    send('generate_lead', { form_id: 'inquiry', service: document.getElementById('service') ? document.getElementById('service').value : '' });
-  }, true);
-})();
-</script>
+</main><footer><a href="/">Artiosis</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-and-conditions.html">Terms</a></footer><script id="analytics-events" src="/artiosis-events.js" defer></script>
 </body></html>

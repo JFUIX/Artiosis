@@ -25,46 +25,13 @@ const GTM_ID = 'GTM-T82RCRMC';
 const OG_IMAGE = `${SITE}/artiosis-social.png`;
 const OG_IMAGE_ALT = 'Artiosis web design and AI automation agency';
 
-const GTM_HEAD = `<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>`;
+const GTM_HEAD = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script><script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>`;
 const GTM_BODY = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>`;
 
 // Pushes GA4 key-event payloads into the GTM dataLayer. GTM turns them into
 // GA4 events with matching triggers/tags (contact_click, whatsapp_click,
 // generate_lead), so the site stays free of a second gtag.js snippet.
-const EVENTS_SCRIPT = `<script id="analytics-events">
-(function () {
-  if (window.__artiosisEvents) return;
-  window.__artiosisEvents = true;
-  var dl = window.dataLayer = window.dataLayer || [];
-  function send(name, params) {
-    var payload = { event: name };
-    if (params) for (var key in params) payload[key] = params[key];
-    dl.push(payload);
-  }
-  function textOf(node) { return (node.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 60); }
-  document.addEventListener('click', function (event) {
-    var target = event.target;
-    var link = target && target.closest ? target.closest('a[href]') : null;
-    if (!link) return;
-    var href = link.getAttribute('href') || '';
-    if (link.closest('#formstatus')) return;
-    if (href.indexOf('mailto:') === 0) {
-      send('contact_click', { method: 'email', link_url: href, link_text: textOf(link) });
-    } else if (/wa\\.me|whatsapp\\.com/i.test(href)) {
-      send('whatsapp_click', { link_url: href, link_text: textOf(link) });
-    } else if (/instagram\\.com/i.test(href)) {
-      send('contact_click', { method: 'instagram', link_url: href, link_text: textOf(link) });
-    } else if (/linkedin\\.com/i.test(href)) {
-      send('contact_click', { method: 'linkedin', link_url: href, link_text: textOf(link) });
-    }
-  }, true);
-  document.addEventListener('inquiry-accepted', function (event) {
-    var form = event.target;
-    if (!form || form.id !== 'inquiry') return;
-    send('generate_lead', { form_id: 'inquiry', service: document.getElementById('service') ? document.getElementById('service').value : '' });
-  }, true);
-})();
-</script>`;
+const EVENTS_SCRIPT = '<script id="analytics-events" src="/artiosis-events.js" defer></script>';
 
 const descriptionOverrides = {
   'privacy-policy.html':
@@ -202,7 +169,9 @@ for (const file of walk(publicDir)) {
   const robots = metaContent(html, 'name', 'robots') || '';
   const noindex = /noindex/i.test(robots);
 
-  // Google Tag Manager head snippet (all current pages already have it).
+  // Upgrade the legacy bootstrap without installing a second container.
+  html = html.replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-T82RCRMC"><\/script><script>window\.dataLayer = window\.dataLayer \|\| \[\]; function gtag\(\)\{dataLayer\.push\(arguments\);\} gtag\('js', new Date\(\)\);<\/script>/g, GTM_HEAD);
+  // Google Tag Manager head snippet.
   if (!/googletagmanager\.com\/gtm\.js/i.test(html) && !noindex) {
     html = html.replace(/<head([^>]*)>/i, (_m, attrs) => `<head${attrs}>${GTM_HEAD}`);
   }
@@ -212,6 +181,8 @@ for (const file of walk(publicDir)) {
     html = html.replace(/<body([^>]*)>/i, (_m, attrs) => `<body${attrs}>${GTM_BODY}`);
   }
 
+  // Upgrade legacy event handlers on existing and regenerated pages.
+  html = html.replace(/<script id="analytics-events">[\s\S]*?<\/script>/g, EVENTS_SCRIPT);
   // GA4 key-event tracking (dataLayer pushes consumed by GTM).
   if (!/id=["']analytics-events["']/i.test(html) && !noindex) {
     const close = html.lastIndexOf('</body>');

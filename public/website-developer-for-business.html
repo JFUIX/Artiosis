@@ -19,7 +19,7 @@
 <h1>Web Development Services for Businesses</h1>
 <p class="lead">Web development shaped around your business goals, not unnecessary complexity.</p>
 <p>Artiosis builds and improves websites for businesses in the US and UK. That covers new front-end builds, careful migrations, performance work and the integrations that connect a site to the tools behind it. The stack follows the job: a marketing site does not need a web application framework, and a booking flow does not belong on a page builder.</p>
-<a class="cta" href="/#contact">Discuss your project ↗</a>
+<a class="cta" href="/#contact">Get a Tailored Estimate ↗</a>
 
 <section class="section">
 <h2>What we build</h2>
@@ -92,40 +92,8 @@
 <section class="section">
 <h2>Tell us what you need.</h2>
 <p>Share your business, goals and project scope to start a conversation.</p>
-<a class="cta" href="/#contact">Start a project ↗</a>
+<a class="cta" href="/#contact">Get a Tailored Estimate ↗</a>
 </section>
 <section class="section" style="margin-top:48px"><h2>Related case studies</h2><p><a href="/case-studies/trainerx.html">TrainerX.io homepage</a> · <a href="/case-studies/secret-space.html">Secret Space website concept</a></p></section>
-</main><footer><a href="/">Artiosis</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-and-conditions.html">Terms</a></footer><script id="analytics-events">
-(function () {
-  if (window.__artiosisEvents) return;
-  window.__artiosisEvents = true;
-  var dl = window.dataLayer = window.dataLayer || [];
-  function send(name, params) {
-    var payload = { event: name };
-    if (params) for (var key in params) payload[key] = params[key];
-    dl.push(payload);
-  }
-  function textOf(node) { return (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
-  document.addEventListener('click', function (event) {
-    var target = event.target;
-    var link = target && target.closest ? target.closest('a[href]') : null;
-    if (!link) return;
-    var href = link.getAttribute('href') || '';
-    if (href.indexOf('mailto:') === 0) {
-      send('contact_click', { method: 'email', link_url: href, link_text: textOf(link) });
-    } else if (/wa\.me|whatsapp\.com/i.test(href)) {
-      send('whatsapp_click', { link_url: href, link_text: textOf(link) });
-    } else if (/instagram\.com/i.test(href)) {
-      send('contact_click', { method: 'instagram', link_url: href, link_text: textOf(link) });
-    } else if (/linkedin\.com/i.test(href)) {
-      send('contact_click', { method: 'linkedin', link_url: href, link_text: textOf(link) });
-    }
-  }, true);
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || form.id !== 'inquiry') return;
-    send('generate_lead', { form_id: 'inquiry', service: document.getElementById('service') ? document.getElementById('service').value : '' });
-  }, true);
-})();
-</script>
+</main><footer><a href="/">Artiosis</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-and-conditions.html">Terms</a></footer><script id="analytics-events" src="/artiosis-events.js" defer></script>
 </body></html>
