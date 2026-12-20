@@ -189,6 +189,10 @@ for (const file of walk(publicDir)) {
     if (close !== -1) html = `${html.slice(0, close)}${EVENTS_SCRIPT}\n${html.slice(close)}`;
   }
 
+  if (!noindex && !html.includes('id="recording-consent-script"')) {
+    html = html.replace('</body>', '<script id="recording-consent-script" src="/recording-consent.js" defer></script></body>');
+  }
+
   if (!noindex) {
     const title = firstMatch(html, [/<title[^>]*>([\s\S]*?)<\/title>/i]) || '';
     let description = metaContent(html, 'name', 'description') || descriptionOverrides[rel] || '';
