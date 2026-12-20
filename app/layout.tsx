@@ -3,7 +3,7 @@ import './globals.css';
 import Script from 'next/script';
 
 const siteUrl = 'https://artiosis.com';
-const title = 'Website Design & AI Automation Agency | Artiosis';
+const title = 'Web Design, Branding & AI Automation | Artiosis';
 const description = 'Explore Artiosis website packages from $599, social media marketing at $149 for month one then $299/month excluding ad spend, and AI automation for US and UK businesses.';
 
 export const metadata: Metadata = {

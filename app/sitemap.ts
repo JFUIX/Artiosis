@@ -3,13 +3,14 @@ import portfolio from '../content/portfolio.json';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://artiosis.com';
-  const lastModified = new Date();
 
   const pages: Array<{ path: string; priority: number }> = [
     { path: '/', priority: 1 },
     { path: '/web-experiences.html', priority: 0.9 },
     { path: '/ai-automation.html', priority: 0.9 },
     { path: '/creative-solutions.html', priority: 0.9 },
+    { path: '/brand-identity-design.html', priority: 0.8 },
+    { path: '/social-media-management-packages.html', priority: 0.8 },
     { path: '/small-business-website-design.html', priority: 0.8 },
     { path: '/website-developer-for-business.html', priority: 0.8 },
     { path: '/ai-automation-for-small-business.html', priority: 0.8 },
@@ -30,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...pages, ...caseStudies].map(({ path, priority }) => ({
     url: base + path,
-    lastModified,
     changeFrequency: 'monthly' as const,
     priority,
   }));

@@ -290,7 +290,9 @@ const collections = {
 const serviceNav = {
   'web-experiences.html': ['Web Experiences',['small-business-website-design.html','website-developer-for-business.html']],
   'ai-automation.html': ['AI & Automation',['ai-automation-for-small-business.html','web-experiences.html']],
-  'creative-solutions.html': ['Creative Solutions',['web-experiences.html','work-social-media.html']],
+  'creative-solutions.html': ['Creative Solutions',['brand-identity-design.html','social-media-management-packages.html','web-experiences.html']],
+  'brand-identity-design.html': ['Brand Identity Design',['creative-solutions.html','work-design.html','social-media-management-packages.html']],
+  'social-media-management-packages.html': ['Social Media Management Packages',['creative-solutions.html','work-social-media.html','brand-identity-design.html']],
   'small-business-website-design.html': ['Small Business Website Design',['web-experiences.html','website-developer-for-business.html']],
   'website-developer-for-business.html': ['Website Development for Businesses',['web-experiences.html','small-business-website-design.html']],
   'ai-automation-for-small-business.html': ['AI Automation for Small Businesses',['ai-automation.html','website-developer-for-business.html']],
@@ -298,7 +300,7 @@ const serviceNav = {
 };
 const labels = {...Object.fromEntries(Object.entries(serviceNav).map(([k,v])=>[k,v[0]])),...Object.fromEntries(Object.entries(collections).map(([k,v])=>[k,v[2]]))};
 const collectionFor = category => category === 'Web & UI' ? 'work-web-ui.html' : category === 'AI & Automation' ? 'work-ai.html' : category === 'Social media' ? 'work-social-media.html' : 'work-design.html';
-const relatedFor = rel => rel === 'work-web-ui.html' ? ['web-experiences.html','small-business-website-design.html','website-developer-for-business.html'] : rel === 'work-ai.html' ? ['ai-automation.html','ai-automation-for-small-business.html'] : rel === 'work-design.html' || rel === 'work-social-media.html' ? ['creative-solutions.html'] : ['web-experiences.html','ai-automation.html','creative-solutions.html'];
+const relatedFor = rel => rel === 'work-web-ui.html' ? ['web-experiences.html','small-business-website-design.html','website-developer-for-business.html'] : rel === 'work-ai.html' ? ['ai-automation.html','ai-automation-for-small-business.html'] : rel === 'work-design.html' ? ['brand-identity-design.html','creative-solutions.html'] : rel === 'work-social-media.html' ? ['social-media-management-packages.html','creative-solutions.html'] : ['web-experiences.html','ai-automation.html','creative-solutions.html'];
 const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const coverAlt = {
   trainerx:'TrainerX gym management website homepage', 'secret-space':'Secret Space venue website concept', forma:'Forma responsive website design',
