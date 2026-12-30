@@ -4,7 +4,7 @@
 
 Artiosis brings **Web Experiences**, **AI & Automation**, and **Creative Solutions** together through a responsive agency website with a dark teal identity, animated visuals, and clear contact options.
 
-**Live on [artiosis.com](https://artiosis.com/).** Final visual baseline: 9 November 2026. See [release notes](RELEASE.md).
+**Live on [artiosis.com](https://artiosis.com/).** See [release notes](RELEASE.md).
 
 [Live website](https://artiosis.com/) · [Services](https://artiosis.com/#services) · [Contact](https://artiosis.com/#contact)
 
@@ -101,6 +101,10 @@ npm start
 ```
 
 The current static website does not require environment variables. External fonts, icons, and contact destinations require an internet connection.
+
+## Pre-release checks
+
+Open the homepage, portfolio hub and a collection page at mobile and desktop widths. Check keyboard navigation and the contact form’s required fields. Use a staging inbox for end-to-end delivery tests.
 
 ## Inquiry behavior
 
